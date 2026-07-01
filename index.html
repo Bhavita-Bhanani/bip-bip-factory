@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bip-Bop's Express Delivery Factory!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #110e24;
+    --panel: #1b1737;
+    --panel-inner: #0f0c20;
+    --border: #312a5e;
+    --text-primary: #ffffff;
+    --text-secondary: #a39bcf;
+    --text-dim: #5c528d;
+    
+    /* Playful Cartoon Palette */
+    --bouncy-pink: #ff5e97;
+    --bouncy-pink-glow: rgba(255, 94, 151, 0.3);
+    --banana-yellow: #ffd000;
+    --banana-yellow-glow: rgba(255, 208, 0, 0.3);
+    --slime-green: #39e368;
+    --slime-green-glow: rgba(57, 227, 104, 0.3);
+    --rocket-orange: #ff6b35;
+    --rocket-orange-glow: rgba(255, 107, 53, 0.3);
+    --sky-blue: #00d2ff;
+    --sky-blue-glow: rgba(0, 210, 255, 0.3);
+    
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+    --bounce-transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 94, 151, 0.1), transparent 40%);
+    color: var(--text-primary);
+    font-family: 'Fredoka', sans-serif;
+    min-height: 100vh;
+    padding: 30px 20px 60px;
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* Animated Cartoon Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 4px dashed var(--border);
+  }
+  
+  .brand-group { display: flex; flex-direction: column; }
+  
+  .brand-eyebrow {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--bouncy-pink);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--banana-yellow);
+    text-shadow: 3px 3px 0px var(--bouncy-pink);
+    letter-spacing: 0.02em;
+  }
+  
+  h1 span { color: #ffffff; font-weight: 400; font-size: 24px; text-shadow: none; opacity: 0.8; }
+
+  .status-chip {
+    font-size: 14px;
+    font-weight: 600;
+    color: #110e24;
+    background: var(--slime-green);
+    box-shadow: 4px 4px 0px #249942;
+    padding: 8px 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: rotate(2deg);
+    animation: floating 3s ease-in-out infinite;
+  }
+  
+  @keyframes floating {
+    0%, 100% { transform: rotate(2deg) translateY(0px); }
+    50% { transform: rotate(-1deg) translateY(-6px); }
+  }
+
+  /* Fun Toy-Like Scenario Control Panel */
+  .scenarios {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    background: rgba(27, 23, 55, 0.6);
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--border);
+    align-items: center;
+  }
+  
+  .scenario-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    background: #25204c;
+    border: 2px solid var(--border);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: 0px 4px 0px var(--border);
+    transition: var(--bounce-transition);
+    position: relative;
+    top: 0;
+  }
+  
+  .scenario-btn:hover:not(:disabled) {
+    top: -2px;
+    color: var(--banana-yellow);
+    border-color: var(--banana-yellow);
+    box-shadow: 0px 6px 0px rgba(255, 208, 0, 0.4);
+    transform: scale(1.03);
+  }
+  
+  .scenario-btn.active {
+    top: 3px;
+    background: var(--sky-blue);
+    color: #110e24;
+    border-color: #ffffff;
+    box-shadow: 0px 1px 0px #ffffff;
+  }
+  
+  .scenario-btn:disabled { opacity: 0.2; cursor: not-allowed; transform: none; top: 0; box-shadow: none; }
+  
+  .reset-btn {
+    margin-left: auto;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    background: none;
+    border: 2px dashed var(--bouncy-pink);
+    color: var(--bouncy-pink);
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--bounce-transition);
+  }
+  
+  .reset-btn:hover {
+    background: var(--bouncy-pink);
+    color: #ffffff;
+    transform: scale(0.96) rotate(-2deg);
+  }
+
+  /* Structural Grid Setup */
+  .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: stretch;
+  }
+  
+  @media(max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Modular Window Interface */
+  .panel {
+    background: var(--panel);
+    border: 4px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    overflow: hidden;
+    box-shadow: 0px 12px 0px rgba(0, 0, 0, 0.4);
+  }
+  
+  .panel-head {
+    padding: 16px 24px;
+    border-bottom: 4px solid var(--border);
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-primary);
+  }
+  
+  .panel-head .tag {
+    font-size: 12px;
+    color: var(--banana-yellow);
+    background: rgba(255, 208, 0, 0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+  }
+
+  /* Chat Area with Elastic Pop bubbles */
+  #chat {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    background: var(--panel-inner);
+    background-image: radial-gradient(var(--border) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+  
+  .msg { max-width: 85%; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; }
+  .msg.user { align-self: flex-end; align-items: flex-end; }
+  .msg.agent { align-self: flex-start; align-items: flex-start; }
+  
+  .bubble {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.5) forwards;
+  }
+  
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  .msg.user .bubble {
+    background: var(--sky-blue);
+    color: #110e24;
+    border-bottom-right-radius: 4px;
+    font-weight: 600;
+    box-shadow: -4px 4px 0px rgba(0, 210, 255, 0.2);
+  }
+  
+  .msg.agent .bubble {
+    background: #25204c;
+    border: 3px solid var(--border);
+    color: var(--text-primary);
+    border-bottom-left-radius: 4px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  }
+  
+  .msg.agent .label, .msg.user .label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    height: 16px;
+    background: var(--banana-yellow);
+    margin-left: 4px;
+    animation: blink 0.5s infinite steps(2);
+    vertical-align: middle;
+    border-radius: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Comic/Cartoon Logic Trace Stream */
+  #trace {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    background: #090714;
+  }
+  
+  .stage-row {
+    border: 3px solid var(--border);
+    background: var(--panel);
+    padding: 14px;
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+    animation: cartoonBounceIn 0.5s cubic-bezier(0.175, 0.885, 0.4, 1.4) forwards;
+  }
+  
+  @keyframes cartoonBounceIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  
+  .stage-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  
+  .stage-name { font-size: 15px; letter-spacing: 0.02em; display: flex; align-items: center; text-transform: uppercase; }
+  
+  /* Fun structural comic-themed boxes */
+  .stage-row:has(.orchestrate) { border-color: var(--sky-blue); box-shadow: 4px 4px 0px var(--sky-blue-glow); }
+  .stage-row:has(.datacheck) { border-color: var(--banana-yellow); box-shadow: 4px 4px 0px var(--banana-yellow-glow); }
+  .stage-row:has(.execute) { border-color: var(--bouncy-pink); box-shadow: 4px 4px 0px var(--bouncy-pink-glow); }
+  .stage-row:has(.fail) { border-color: var(--rocket-orange); box-shadow: 4px 4px 0px var(--rocket-orange-glow); }
+  
+  .stage-name.orchestrate { color: var(--sky-blue); }
+  .stage-name.datacheck { color: var(--banana-yellow); }
+  .stage-name.execute { color: var(--bouncy-pink); }
+  .stage-name.respond { color: #ffffff; }
+  .stage-name.fail { color: var(--rocket-orange); }
+  
+  .stage-time { font-size: 11px; color: var(--text-dim); font-family: 'Fredoka', sans-serif; }
+  .stage-detail { font-size: 14px; color: var(--text-secondary); line-height: 1.5; white-space: pre-wrap; }
+  
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    margin-left: 8px;
+    transform: rotate(-3deg);
+  }
+  .badge.ok { background: var(--slime-green); color: #110e24; box-shadow: 2px 2px 0px #ffffff; }
+  .badge.err { background: var(--rocket-orange); color: #ffffff; box-shadow: 2px 2px 0px #ffffff; }
+  .badge.pending { background: var(--banana-yellow); color: #110e24; box-shadow: 2px 2px 0px #ffffff; }
+
+  #trace:empty::after {
+    content: "🎈 FACTORY CONVEYOR BELT IDLE — PUSH A BUTTON! 🎈";
+    color: var(--text-dim);
+    font-size: 14px;
+    text-align: center;
+    margin-top: 80px;
+    animation: pulsingText 1.5s infinite ease-in-out;
+  }
+  
+  @keyframes pulsingText {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.03); opacity: 1; color: var(--text-secondary); }
+  }
+
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand-group">
+      <div class="brand-eyebrow">The Whizzy Auto-Packer Terminal 📦</div>
+      <h1>BIP-BOP <span>/ Cartoon Factory Bot</span></h1>
+    </div>
+    <div class="status-chip"><span class="dot"></span> READY TO ROLL!</div>
+  </header>
+
+  <div class="scenarios">
+    <button class="scenario-btn" data-scenario="standard">📦 Fast Delivery Box</button>
+    <button class="scenario-btn" data-scenario="ambiguous">❓ Missing Label!</button>
+    <button class="scenario-btn" data-scenario="failure">💥 Machine Crash!</button>
+    <button class="reset-btn" id="resetBtn">Zap Everything Clean</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head">Bip-Bop's Chat screen <span class="tag">Popping Live!</span></div>
+      <div id="chat"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">How Bip-Bop Thinks! <span class="tag">Conveyor Belt</span></div>
+      <div id="trace"></div>
+    </div>
+  </div>
+
+  <footer>BIP-BOP AUTOMATION SANDBOX // MADE WITH BOUNCY BITS // ENGINE RUNNING NOMINAL</footer>
+</div>
+
+<script>
+const chatEl = document.getElementById('chat');
+const traceEl = document.getElementById('trace');
+const buttons = document.querySelectorAll('.scenario-btn');
+const resetBtn = document.getElementById('resetBtn');
+let playing = false;
+
+function timeStamp(){
+  const d = new Date();
+  return d.toTimeString().slice(0,8);
+}
+
+function clearAll(){
+  chatEl.innerHTML = '';
+  traceEl.innerHTML = '';
+}
+
+function addUserMsg(text, cb){
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.innerHTML = `<div class="label">Human Friend Spoke</div><div class="bubble"></div>`;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  typeInto(div.querySelector('.bubble'), text, cb);
+}
+
+function addAgentMsg(text, cb){
+  const div = document.createElement('div');
+  div.className = 'msg agent';
+  div.innerHTML = `<div class="label">Bip-Bop Blurted Out</div><div class="bubble"></div>`;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  typeInto(div.querySelector('.bubble'), text, cb);
+}
+
+function typeInto(el, text, cb, speed=10){
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  function step(){
+    if(i <= text.length){
+      el.textContent = text.slice(0,i);
+      el.appendChild(cursor);
+      i++;
+      setTimeout(step, speed);
+    } else {
+      cursor.remove();
+      if(cb) cb();
+    }
+  }
+  step();
+}
+
+function addTrace(stageClass, stageLabel, detail, badge, cb){
+  const row = document.createElement('div');
+  row.className = 'stage-row';
+  row.innerHTML = `
+    <div class="stage-top">
+      <span class="stage-name ${stageClass}">${stageLabel}${badge ? `<span class="badge ${badge.type}">${badge.text}</span>` : ''}</span>
+      <span class="stage-time">⏰ ${timeStamp()}</span>
+    </div>
+    <div class="stage-detail">${detail}</div>
+  `;
+  traceEl.appendChild(row);
+  traceEl.scrollTop = traceEl.scrollHeight;
+  setTimeout(()=>{ if(cb) cb(); }, 650);
+}
+
+function setButtonsDisabled(state){
+  buttons.forEach(b => b.disabled = state);
+}
+
+function runStandard(){
+  addUserMsg("Check stock on SKU-4471 at Warehouse East, and reorder 200 units from our usual supplier if it's below 50.", () => {
+    addTrace('orchestrate','✨ ORCHESTRATE ✨', 'WHOOSH! I caught the words! Inventory request spinning down the pipeline!\nGrabbing the mechanical wrench tools instead of writing a plain old reply!', null, () => {
+      addTrace('datacheck','🔍 DATA-CHECK 🔍', 'Juggling the inputs:\n  ⭐ SKU Tag = "SKU-4471"\n  ⭐ Map Code = "WH-EAST"\n  ⭐ Supplier Link = Rolling dice... Found it! "SUP-118 (Nordic Fasteners)"\nWoohoo! All boxes ticked and ready to fly!', {type:'ok', text:'ZIP-ZAP! PASSED'}, () => {
+        addTrace('execute','⚙️ ACTION EXECUTE ⚙️', 'Pinging the mega server room: Get-InventoryLevel(sku="SKU-4471")\nBOOM! Box dropped into the slide! It says there are exactly 31 items left sitting on the shelf!', {type:'ok', text:'200 YAHOO!'}, () => {
+          addTrace('execute','⚙️ ACTION EXECUTE ⚙️', 'Uh oh, 31 is smaller than 50! Pulling the big red alarm lever!\nStamping a shiny new order sheet: Create-PurchaseOrder(Qty=200, Supplier="SUP-118")\nSPINNING! PO-88213 shot out of the pipe! ETA is 6 days!', {type:'ok', text:'SUCCESS!'}, () => {
+            addTrace('respond','📢 RESPOND 📢', 'Baking the technical digits into a happy story speech for my human companion!', null, () => {
+              addAgentMsg("Bip-bop! 🤖 I checked the conveyor belt! Warehouse East only has 31 boxes left of SKU-4471, which is lower than your safety goal of 50! So, CLANK! I instantly filed a new order (PO-88213) for 200 units from our buddies at Nordic Fasteners! They'll arrive via truck in 6 days. Want me to push the hyper-turbo speed button on this shipment?", () => { setButtonsDisabled(false); playing=false; });
+            });
+          });
+        });
+      });
+    });
+  });
+}
+
+function runAmbiguous(){
+  addUserMsg("Reorder the usual amount of the connector bolts.", () => {
+    addTrace('orchestrate','✨ ORCHESTRATE ✨', 'Gasp! A request floated down! Snatching it mid-air!', null, () => {
+      addTrace('datacheck','🔍 DATA-CHECK 🔍', 'Ruh-roh! Sorting items... \n  ❌ SKU Tag: "connector bolts" matches 3 completely different bins on our shelves!\n  ❌ Amount: "usual amount" isn\'t written anywhere in my ledger block!\nScreech! Safety brakes applied!', {type:'pending', text:'UH-OH! BLOCKED'}, () => {
+        addTrace('respond','📢 RESPOND 📢', 'Dropping the metal gate! Shaking my robotic hands and asking for help!', null, () => {
+          addAgentMsg("Zoinks! 🛠️ I searched the storage rooms and found 3 different kinds of \"connector bolts\" (SKU-2210, SKU-2214, and SKU-2231)! Which specific bin should I dig into, and how many items do we need to drop in the truck? Help me out so I don't send the wrong package!", () => { setButtonsDisabled(false); playing=false; });
+        });
+      });
+    });
+  });
+}
+
+function runFailure(){
+  addUserMsg("What's the status of shipment TRK-99042?", () => {
+    addTrace('orchestrate','✨ ORCHESTRATE ✨', 'Boing! Tracking code spotted! Sending a drone out to look!', null, () => {
+      addTrace('datacheck','🔍 DATA-CHECK 🔍', 'Reading the delivery label:\n  ⭐ ID Card = "TRK-99042"\nLooking crisp and clean!', {type:'ok', text:'LOOKS GOOD!'}, () => {
+        addTrace('execute','⚙️ ACTION EXECUTE ⚙️', 'Throwing a radio signal out to the airplane: Get-ShipmentStatus()\nZAP-CRACKLE! Static noise! No answer for 8 full seconds!', {type:'err', text:'KABOOM! TIMEOUT'}, () => {
+          addTrace('fail','💥 FAIL-SAFE 💥', 'Emergency shields activated! Keeping things safe by refusing to make up random stories!', {type:'err', text:'FIXED!'}, () => {
+            addAgentMsg("Oh no! 📻 I threw my radio wave out to the tracking sky but it hit a storm and timed out! I can't find out where truck TRK-99042 is right now, and I don't want to make up a silly fairy tale. Should I try to yell across the radio again, or should I wave down the team to go inspect the road?", () => { setButtonsDisabled(false); playing=false; });
+          });
+        });
+      });
+    });
+  });
+}
+
+const scenarios = { standard: runStandard, ambiguous: runAmbiguous, failure: runFailure };
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(playing) return;
+    playing = true;
+    setButtonsDisabled(true);
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    clearAll();
+    scenarios[btn.dataset.scenario]();
+  });
+});
+
+resetBtn.addEventListener('click', () => {
+  playing = false;
+  setButtonsDisabled(false);
+  buttons.forEach(b => b.classList.remove('active'));
+  clearAll();
+});
+</script>
+</body>
+</html>
